@@ -1,0 +1,10 @@
+{
+  "name": "sawaalbol",
+  "version": "1.0.0",
+  "description": "SawaalBol - Voice-first study buddy and spoken practice app for Indian students (Inclusive Education)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}

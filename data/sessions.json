@@ -1,0 +1,89 @@
+[
+  {
+    "id": "sb-1796045884954",
+    "username": "demo_student",
+    "source": "Phone Mic",
+    "language": "hinglish",
+    "query": "han bolna",
+    "topic": "Built-in Solver · Hinglish",
+    "title": "Need Live AI for: \"han bolna\"",
+    "steps": [
+      "Built-in engine Maths (1/x derivative, quadratic, trigonometry) aur core Science (Newton's laws, Ohm's law, Photosynthesis) solve karta hai. Aap in topics par koi bhi sawal pooch sakte ho!"
+    ],
+    "createdAt": "Just now"
+  },
+  {
+    "id": "sb-1796045879684",
+    "username": "demo_student",
+    "source": "Phone Mic",
+    "language": "hinglish",
+    "query": "Newton's first law",
+    "topic": "Physics · Laws of Motion · Hinglish",
+    "title": "Newton's Third Law: Action & Reaction",
+    "steps": [
+      "Har action ka ek equal aur opposite reaction hota hai.",
+      "Dono forces do alag objects par lagte hain, isliye cancel nahi hote.",
+      "Example: Boat se kinare par koodte waqt aap aage jaate ho aur boat peeche khisakti hai."
+    ],
+    "createdAt": "Just now"
+  },
+  {
+    "id": "sb-1796045875436",
+    "username": "demo_student",
+    "source": "Phone Mic",
+    "language": "telugu",
+    "query": "Newton's first law",
+    "topic": "Physics · Laws of Motion · తెలుగు (Telugu)",
+    "title": "Newton's Third Law: Action & Reaction",
+    "steps": [
+      "Har action ka ek equal aur opposite reaction hota hai.",
+      "Dono forces do alag objects par lagte hain, isliye cancel nahi hote.",
+      "Example: Boat se kinare par koodte waqt aap aage jaate ho aur boat peeche khisakti hai."
+    ],
+    "createdAt": "Just now"
+  },
+  {
+    "id": "sb-1796045867629",
+    "username": "demo_student",
+    "source": "Phone Mic",
+    "language": "hinglish",
+    "query": "Newton's first law",
+    "topic": "Physics · Laws of Motion · Hinglish",
+    "title": "Newton's Third Law: Action & Reaction",
+    "steps": [
+      "Har action ka ek equal aur opposite reaction hota hai.",
+      "Dono forces do alag objects par lagte hain, isliye cancel nahi hote.",
+      "Example: Boat se kinare par koodte waqt aap aage jaate ho aur boat peeche khisakti hai."
+    ],
+    "createdAt": "Just now"
+  },
+  {
+    "id": "seed-1",
+    "username": "demo_student",
+    "source": "Synced from Alexa (Study Desk)",
+    "language": "hinglish",
+    "query": "1/x ka derivative step by step batao",
+    "topic": "Calculus · Differentiation",
+    "title": "1/x ka Derivative (Step-by-Step)",
+    "steps": [
+      "Step 1: Sabse pehle 1/x ko power form mein x⁻¹ likho.",
+      "Step 2: Power Rule lagane par d/dx (x⁻¹) = -1 · x⁻² = -1/x²."
+    ],
+    "createdAt": "Today, 7:45 PM"
+  },
+  {
+    "id": "seed-2",
+    "username": "demo_student",
+    "source": "Phone Mic",
+    "language": "marathi",
+    "query": "तीन फॉर्मुला सांग ट्रिग्नोमेट्री चे",
+    "topic": "Maths · Trigonometry",
+    "title": "त्रिकोणमितीचे ३ महत्त्वाचे फॉर्मुले",
+    "steps": [
+      "1. sin²θ + cos²θ = 1",
+      "2. 1 + tan²θ = sec²θ",
+      "3. 1 + cot²θ = cosec²θ"
+    ],
+    "createdAt": "Yesterday, 9:10 PM"
+  }
+]

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SawaalBol — Voice Study Companion</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-orb" aria-hidden="true">
+          <div class="orb-core"></div>
+        </div>
+        <div>
+          <h1>SawaalBol <span id="assistantBadge" class="ver-tag">Jarvis</span></h1>
+          <p class="subtitle">All-India Voice Study Companion</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="smartDeviceBtn" class="hud-pill" type="button" title="Link Alexa or Smart Speaker">
+          <span class="dot dot-cyan"></span>
+          <span>Alexa</span>
+        </button>
+        <button id="accountBtn" class="hud-pill hud-pill-muted" type="button" title="Student Profile & Assistant Name">
+          <span id="accountLabel">@demo_student</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div class="control-group">
+        <label for="langSelect" class="ctrl-label">Language</label>
+        <select id="langSelect" class="hud-select" aria-label="Select Language">
+          <option value="hinglish" selected>Hinglish (Mix)</option>
+          <option value="hindi">हिंदी (Hindi)</option>
+          <option value="english">English (India)</option>
+          <option value="marathi">मराठी (Marathi)</option>
+          <option value="tamil">தமிழ் (Tamil)</option>
+          <option value="telugu">తెలుగు (Telugu)</option>
+          <option value="bengali">বাংলা (Bengali)</option>
+          <option value="gujarati">ગુજરાતી (Gujarati)</option>
+          <option value="kannada">ಕನ್ನಡ (Kannada)</option>
+          <option value="malayalam">മലയാളം (Malayalam)</option>
+          <option value="punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="voiceSelect" class="ctrl-label">Voice &amp; Speed</label>
+        <div class="voice-row">
+          <select id="voiceSelect" class="hud-select" aria-label="Select Voice">
+            <option value="auto">Auto (Clearest)</option>
+          </select>
+          <select id="speedSelect" class="hud-select speed-select" aria-label="Voice Speed">
+            <option value="0.9">0.9x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="1.15">1.15x</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+    <main class="content-area">
+      <!-- TAB 1: ASK DOUBT -->
+      <section id="tab-doubt" class="tab-panel active">
+        <div class="jarvis-stage">
+          <button id="doubtMicBtn" class="jarvis-orb-btn" type="button" aria-label="Speak your doubt">
+            <span class="ring ring-outer"></span>
+            <span class="ring ring-mid"></span>
+            <span class="ring ring-inner"></span>
+            <svg class="mic-svg" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+          </button>
+          <span id="doubtMicStatus" class="mic-status">Tap Orb &amp; Ask Jarvis</span>
+        </div>
+
+        <div class="photo-row">
+          <label class="photo-attach-btn" for="photoInput">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span id="photoLabel">Attach textbook photo</span>
+          </label>
+          <input id="photoInput" type="file" accept="image/*" hidden />
+          <div class="photo-right-actions">
+            <button id="testVoiceBtn" class="link-btn" type="button">Test Voice</button>
+            <button id="clearPhotoBtn" class="link-btn hidden" type="button">Remove</button>
+          </div>
+        </div>
+
+        <div id="photoPreviewBox" class="photo-preview hidden">
+          Photo attached — speak which step confused you (e.g. "Step 2 samjhao")
+        </div>
+
+        <div class="samples-box">
+          <p class="samples-title">Quick Voice Prompts (Maths, Science &amp; Noise):</p>
+          <div class="sample-chips">
+            <button class="sample-chip" data-query="1/x ka derivative step by step batao" type="button">
+              "1/x derivative"
+            </button>
+            <button class="sample-chip" data-query="x^2 - 5x + 6 = 0" type="button">
+              "x² - 5x + 6 = 0"
+            </button>
+            <button class="sample-chip" data-query="तीन फॉर्मुला सांग ट्रिग्नोमेट्री चे" type="button">
+              "3 Trig formulas (मराठी)"
+            </button>
+            <button class="sample-chip sample-noise" data-query="[noise]" type="button">
+              Test noise
+            </button>
+          </div>
+        </div>
+
+        <div class="transcript-box">
+          <div class="transcript-header">
+            <span class="transcript-label">Transcript (tap to edit or type equation)</span>
+            <button id="editTranscriptBtn" class="link-btn" type="button">Ask</button>
+          </div>
+          <textarea id="doubtInput" rows="2" placeholder="Say 'Ash what is Newton's law' or '1/x derivative'..."></textarea>
+        </div>
+
+        <div id="answerCard" class="answer-card hidden">
+          <div class="answer-top">
+            <span id="answerTopic" class="topic-badge">Maths</span>
+            <div class="tts-controls">
+              <button id="ttsToggleBtn" class="tts-btn" type="button">Listen</button>
+              <button id="ttsStopBtn" class="tts-btn tts-stop" type="button">Stop</button>
+            </div>
+          </div>
+          <h2 id="answerTitle" class="answer-title"></h2>
+          <ol id="answerSteps" class="answer-steps"></ol>
+          <p id="followUpHint" class="followup-hint"></p>
+          <div class="followup-actions">
+            <button id="simplerBtn" class="secondary-btn" type="button">Explain Simpler</button>
+            <button id="exampleBtn" class="secondary-btn" type="button">Ek aur example do</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SPEAK PRACTICE -->
+      <section id="tab-practice" class="tab-panel">
+        <div class="practice-card">
+          <label for="practiceTopicSelect" class="field-label">Pick a speaking challenge:</label>
+          <select id="practiceTopicSelect" class="hud-select full-select">
+            <option value="Introduce yourself for a college or job interview">Introduce yourself for an interview</option>
+            <option value="Talk about your favorite subject for 30 seconds">Describe your favorite subject (30s)</option>
+            <option value="Order food at a cafe in English">Order food at a cafe in English</option>
+          </select>
+
+          <div class="practice-actions">
+            <button id="practiceMicBtn" class="primary-btn" type="button">Speak Answer</button>
+            <button id="practiceSampleBtn" class="secondary-btn" type="button">Try Sample</button>
+          </div>
+
+          <div class="transcript-box">
+            <div class="transcript-header">
+              <span class="transcript-label">Your spoken transcript</span>
+              <button id="checkPracticeBtn" class="link-btn" type="button">Analyze</button>
+            </div>
+            <textarea id="practiceInput" rows="3" placeholder="Speak 2–3 sentences or try the sample..."></textarea>
+          </div>
+        </div>
+
+        <div id="practiceFeedbackCard" class="answer-card hidden">
+          <div class="score-row">
+            <div class="score-pill">Clarity: <strong id="clarityScoreVal">85</strong>/100</div>
+            <div class="score-pill">Words: <strong id="wordCountVal">0</strong></div>
+            <div class="score-pill">Fillers: <strong id="fillerCountVal">0</strong></div>
+          </div>
+          <div class="feedback-block">
+            <p class="fb-heading">What went well</p>
+            <p id="fbWell"></p>
+          </div>
+          <div class="feedback-block">
+            <p class="fb-heading">One tip for next time</p>
+            <p id="fbTip"></p>
+          </div>
+          <div class="feedback-block smoother-box">
+            <div class="smoother-head">
+              <p class="fb-heading">Smoother way to say it</p>
+              <button id="hearSmootherBtn" class="tts-btn" type="button">Hear it</button>
+            </div>
+            <p id="fbSmoother"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: HISTORY -->
+      <section id="tab-history" class="tab-panel">
+        <div class="history-header">
+          <h2>Study Log &amp; Synced Notes</h2>
+          <button id="syncAlexaNowBtn" class="secondary-btn" type="button">+ Sync Alexa</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" data-tab="doubt" type="button">Ask Doubt</button>
+      <button class="nav-btn" data-tab="practice" type="button">Speak Practice</button>
+      <button class="nav-btn" data-tab="history" type="button">History</button>
+    </nav>
+  </div>
+
+  <!-- SMART DEVICES MODAL -->
+  <div id="smartDeviceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle">Smart Speaker Sync</h2>
+        <button id="closeModalBtn" class="link-btn" type="button">Close</button>
+      </div>
+      <p class="modal-desc">
+        Study hands-free at your desk without phone distractions. Questions asked on your linked Alexa or Google Nest speaker sync straight to your SawaalBol History.
+      </p>
+      <div class="device-row">
+        <div>
+          <strong>Study Desk · Alexa Echo Dot</strong>
+          <div class="device-sub">Wake phrase: "Alexa, ask SawaalBol..."</div>
+        </div>
+        <span class="badge-connected">Connected</span>
+      </div>
+      <div class="modal-sync-form">
+        <label for="alexaTestInput" class="field-label">Test desk voice command:</label>
+        <input id="alexaTestInput" type="text" class="text-input" value="Ohm's law V = IR simple mein samjhao" />
+        <button id="triggerAlexaSyncBtn" class="primary-btn" type="button">Send from Alexa to Phone</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT ACCOUNT & ASSISTANT NAME MODAL -->
+  <div id="accountModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="accountModalTitle">Student Profile</h2>
+        <button id="closeAccountModalBtn" class="link-btn" type="button">Close</button>
+      </div>
+
+      <div class="device-row">
+        <div>
+          <strong id="profileNameDisplay">Tanishq (Class 9)</strong>
+          <div id="profileMetaDisplay" class="device-sub">@demo_student · Assistant: Jarvis</div>
+        </div>
+        <span class="badge-connected" id="profileGradeBadge">Class 9</span>
+      </div>
+
+      <label for="assistantNameInput" class="field-label">Name Your Voice Assistant (e.g. Jarvis, Ash, SawaalBol):</label>
+      <div class="voice-row" style="margin-bottom: 12px;">
+        <input id="assistantNameInput" type="text" class="text-input" style="margin-bottom:0;" placeholder="Jarvis / Ash / Nova" value="Jarvis" />
+        <button id="saveAssistantNameBtn" class="primary-btn" type="button">Save</button>
+      </div>
+
+      <div class="auth-tabs" style="display:flex; gap:8px; margin-bottom:10px;">
+        <button id="showLoginTabBtn" class="secondary-btn" type="button">Login</button>
+        <button id="showRegisterTabBtn" class="secondary-btn" type="button">Create Account</button>
+      </div>
+
+      <div id="loginForm">
+        <input id="loginUsername" type="text" class="text-input" placeholder="Username (e.g. demo_student)" />
+        <input id="loginPassword" type="password" class="text-input" placeholder="Password (demo: 1234)" />
+        <button id="loginSubmitBtn" class="primary-btn" type="button" style="width:100%;">Log In</button>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <input id="regFullName" type="text" class="text-input" placeholder="Your Name (e.g. Aarav)" />
+        <select id="regGrade" class="hud-select full-select">
+          <option value="Class 8">Class 8</option>
+          <option value="Class 9" selected>Class 9</option>
+          <option value="Class 10">Class 10</option>
+          <option value="Class 11">Class 11</option>
+          <option value="Class 12">Class 12</option>
+          <option value="College">College</option>
+        </select>
+        <input id="regUsername" type="text" class="text-input" placeholder="Pick a Username (e.g. aarav_09)" />
+        <input id="regPassword" type="password" class="text-input" placeholder="Create Password" />
+        <button id="registerSubmitBtn" class="primary-btn" type="button" style="width:100%;">Create Student Account</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
